@@ -16,27 +16,15 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        movement.x = Input.GetAxis("Horizontal");
-        movement.y = Input.GetAxis("Vertical");
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+
+        movement =
+            new Vector2(moveX, moveY).normalized;
     }
 
     void FixedUpdate()
     {
-        Move();
-        Rotate();
+        rb.velocity = movement * speed;
     }
-
-    void Move()
-    {
-        rb.MovePosition(rb.position + movement * speed * Time.fixedDeltaTime);
-    }
-
-    void Rotate()
-    {
-        if (movement != Vector2.zero)
-        {
-            float angle = Mathf.Atan2(movement.y, movement.x) * Mathf.Rad2Deg;
-            rb.rotation = angle;
-        }
-    }
-}   
+}
